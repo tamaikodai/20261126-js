@@ -1,0 +1,154 @@
+@charset "utf-8";
+
+* {
+  box-sizing: border-box;
+}
+
+/* 全体 */
+body {
+  margin: 0;
+  padding: 30px;
+  background: #10101c;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* 見出し */
+h2 {
+  margin-top: 3rem;
+  margin-bottom: 20px;
+  color: #00eaff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #00eaff;
+}
+
+/* 画像一覧 */
+.blur-wrapper {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  padding: 22px;
+  background: #19192b;
+  border: 2px solid #34345c;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 234, 255, 0.12);
+}
+
+/* 画像 */
+img {
+  display: block;
+}
+
+.blur-wrapper img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #39395e;
+  transition: all .4s ease;
+  cursor: pointer;
+}
+
+/* ホバー時に周りをぼかす */
+.blur-wrapper:hover img:not(:hover) {
+  filter: blur(5px) brightness(0.4);
+  transform: scale(0.96);
+}
+
+/* 選択中の画像 */
+.blur-wrapper img:hover {
+  filter: none;
+  transform: scale(1.05);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 10px #00eaff,
+    0 0 25px rgba(0, 234, 255, 0.5);
+  z-index: 2;
+}
+
+/* 個別の画像ぼかし */
+.img-blur {
+  transition: .4s ease;
+}
+
+.img-blur:hover {
+  filter: blur(5px);
+}
+
+/* スマホ対応 */
+@media (max-width: 700px) {
+  body {
+    padding: 15px;
+  }
+
+  .blur-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .blur-wrapper img {
+    height: 160px;
+  }
+}
+/* ヘッダー */
+header {
+  text-align: center;
+  padding: 50px 15px;
+  border-bottom: 1px solid #34345c;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  color: #00eaff;
+  letter-spacing: 5px;
+  text-shadow: 0 0 20px #00eaff;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #ff36b8;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.description,
+.section-text {
+  color: #aaaac5;
+}
+
+/* セクション */
+section {
+  margin-bottom: 65px;
+}
+
+section h2 {
+  border-left: 4px solid #00eaff;
+  padding-left: 15px;
+}
+
+/* 1枚の画像 */
+.single-image {
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.single-image img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* フッター */
+footer {
+  text-align: center;
+  border-top: 1px solid #34345c;
+  padding: 30px;
+  margin-top: 60px;
+  color: #777799;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
